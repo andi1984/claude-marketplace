@@ -1,166 +1,120 @@
 ---
 name: figma-design-system
-description: Build and maintain a Figma design-system library that mirrors an app repo's real tokens and components (with Code Connect where the plan allows), so new features are designed in Figma first and then implemented from the design. Use when setting up a Figma library for a repo, adding/reconciling components or tokens between code and Figma, or implementing a feature from a Figma frame of such a library.
+description: Build and maintain a Figma design-system library generated from an app repo's real tokens and components (variables with code syntax, text/effect styles, icons, component sets, documentation pages, Code Connect), so new features are designed in Figma first and implemented from the frame. Use when setting up a Figma library for a repo (React, Svelte, Compose, Astro, …), syncing tokens/components between code and Figma, writing Code Connect templates for it, or implementing a feature from one of its frames.
 ---
 
-# Figma design system per repo (design-first workflow)
+# Figma design system per repo (design-first)
 
-One Figma library per product, generated **from the repo's code** and kept in step with it.
-New, bigger features are designed in Figma with library instances first, then implemented
-from the frame. This skill is the playbook; the official Figma plugin skills do the Plugin
-API work.
+One Figma library per product, **generated from the repo** and kept in step with it. Bigger
+features are designed in a feature file with library instances, then implemented from the
+frame. This skill brings tested scripts for every step; the official Figma skills cover the
+Plugin API.
 
-**Load alongside:** `figma:figma-use` + `figma:figma-generate-library` (before any `use_figma`
-write), `figma:figma-code-connect` (templates), `figma:figma-design-to-code` (implementing a
-frame). Pass their names in `skillNames` on every `use_figma` call.
+**Load first:** `figma:figma-use` and `figma:figma-generate-library` (before any `use_figma`
+write; pass both in `skillNames`), plus `figma:figma-code-connect` (templates) and
+`figma:figma-design-to-code` (implementing a frame) when you get there.
+`SKILL_DIR` below = this skill's base directory. Scripts need Node 20+.
 
 ## Ground rules
 
-- **Code is the source of truth for values and APIs.** The library mirrors it; never invent
-  tokens, sizes or props the code doesn't have. Differences you find are reported as
-  findings, not silently "fixed" in Figma.
-- **Figma is the source of truth for intent** of new features. Implementation reuses the
-  mapped components instead of restyling from scratch.
-- Every variable gets explicit **scopes** and **code syntax** = the real code token
-  (`var(--accent)` for CSS, the Kotlin/Swift name for native).
-- Names match code: `BookmarkRow` → Figma `Bookmark Row`; variant values map to prop values
-  (`Tone=On accent` ↔ `tone="onAccent"`). Pure interaction states (Hover, Focused, Open)
-  are variants in Figma but not props.
-
-## Figma organization (Professional plan, multiple products)
-
-```
-Team (one, personal)
-  <App>/                       ← one folder per product (repo)
-    <App> — Design System      ← the library (publish from here, never from Drafts)
-    <App> — <Feature>          ← one file per bigger feature, consumes the library
-```
-
-Library file pages: `Cover`, `Getting started`, `Changelog`, `——— FOUNDATIONS ———`, `Colors`,
-`Typography`, `Spacing & Radius`, `Effects`, `Icons`, `——— COMPONENTS ———`, one page per
-component family, `——— UTILITIES ———`, `_Scratch` (proposed components).
-
-**Plan limits that shape the setup (Professional):**
-- Folders/projects and files are unlimited; folders can't be created via the API (ask the
-  user). `create_new_file` lands in Drafts, and a Drafts file must be moved into a folder
-  before it can be published.
-- Variable collections: up to 4 modes (enough for Light/Dark).
-- **Code Connect: one active library + one active framework.** With several repos on
-  different stacks, give Code Connect to one (usually the React/most-active one). The others
-  still get a full library, variables with code syntax, and descriptions naming the source
-  file, plus the repo-side component map. That covers the design-first workflow without
+- Code is the source of truth for values and APIs: never invent tokens, sizes or props.
+  Mismatches you find (invisible borders, hardcoded colors, pattern-only components) are
+  **findings** to report, not silent Figma fixes.
+- Everything is looked up **by name** (variables, styles, components, pages), and scripts are
+  idempotent. Edit existing assets in place; never rebuild a component that has instances or
   Code Connect.
-- Libraries publish to the one team; cross-team publishing needs Org.
+- One `use_figma` call per page, strictly sequential. Return IDs, take one screenshot per
+  finished set, fix with targeted scripts.
+- Keep the durable inputs **in the repo** under `design-system/figma/`: `tokens.json`,
+  `roles.json`, `overview.json`, `ledger.json` (file key, node IDs, inventory, findings). They
+  make later syncs and new sessions possible. `icons.json` can be regenerated.
 
-## Phase 1 — Discovery (read-only)
+## How to run a Figma script
 
-1. Find the token source: CSS custom properties (`index.css`, `theme.css`), W3C/Style
-   Dictionary JSON (`tokens/`), Tailwind theme, Compose `Color.kt`/`Type.kt`/`Theme.kt`,
-   SwiftUI asset catalogs. Note theme modes and how they switch.
-2. Inventory components: real components with props (map 1:1) vs **patterns** that only
-   exist as copy-pasted inline styles or CSS classes (Button, IconButton, pill…). Patterns can
-   be drawn in Figma but can't get Code Connect until extracted. Flag them as a code
-   follow-up instead of pretending.
-3. Collect text sizes, radii, shadows and spacing actually used in code.
-4. Check fonts with `listAvailableFontsAsync()` (style strings differ per family, e.g. Geist
-   `SemiBold`, Inter `Semi Bold`). Check whether the app really loads the declared font
-   (CSP, offline bundling).
-5. `get_libraries` then `search_design_system` on the target file before creating anything.
-6. Post one scope checklist to the user (foundations, pages, component inventory, what's
-   deferred), then build.
+```bash
+node $SKILL_DIR/scripts/build-figma-script.mjs figma/<script>.js --set ROLES=@design-system/figma/roles.json --set KEY=@file.json > /tmp/<script>.js
+```
+Read the output file and pass it **verbatim** as `code` to `use_figma` (it prepends
+`figma/helpers.js` and fills `__PLACEHOLDERS__`; unset ones abort; inputs larger than ~45 KB must
+be split). Foundations and pages use `--no-helpers`.
 
-## Phase 2 — Foundations
+## Workflow: set up a new product
 
-- `Color` collection with the code's theme modes (default mode first). If the code defines
-  semantic tokens directly per theme (no primitive layer), mirror that, and don't invent
-  primitives. Group names: `surface/`, `border/`, `text/`, `state/`, `accent/`, `status/`.
-- Scopes: surfaces `FRAME_FILL, SHAPE_FILL`; borders `STROKE_COLOR`; text
-  `TEXT_FILL, SHAPE_FILL, STROKE_COLOR` (icons use them as strokes); accents broad; glows
-  add `EFFECT_COLOR`.
-- `Radius` and `Spacing` collections. For Tailwind v4 use its vars as code syntax:
-  `var(--radius-lg)`, `calc(var(--spacing) * 3)`. Variable names can't contain `.`: use
-  `space/0_5`.
-- Text styles from real usage (`Title/Row`, `Body/Small`, `Label/Section`, `Mono/Meta`…),
-  effect styles from real shadows. Bind effect colors to variables where a token exists.
-- Hardcoded values with no token (e.g. ink on accent) become a variable whose code syntax is
-  the literal, with a description saying "no token yet": report it as a finding.
+1. **Figma home** (read `references/figma-structure.md`). Ask the user for the product folder
+   URL. Folders can't be created via the API, and Drafts files can't be published. Call `whoami`
+   for the plan key, then `create_new_file` named `<App> — Design System` with
+   `projectId` = the folder id, then `create_session`.
+2. **Discovery** (read-only): find the token source, inventory components (real vs
+   pattern-only vs composite, see `references/components.md`), collect the text sizes, radii
+   and shadows used, check fonts with `listAvailableFontsAsync`, and run `get_libraries` +
+   `search_design_system`. Post one scope checklist (foundations, pages, component list,
+   deferred items) and go.
+3. **tokens.json** (read `references/foundations.md`):
+   `node $SKILL_DIR/scripts/extract-css-tokens.mjs <css> --mode 'Dark=:root' --mode 'Light=[data-theme="light"]' --out design-system/figma/tokens.json`
+   (or translate W3C/Compose tokens). Rename groups, write descriptions from real usage, and add
+   radius/spacing/text/effects. `templates/tokens.example.json` is a complete example. Write
+   `roles.json` (`templates/roles.example.json`).
+4. **Pages:** `figma/create-pages.js --no-helpers --set COMPONENT_PAGES='[…]' --set CANVAS='"#141312"'`.
+5. **Foundations:** `figma/create-foundations.js --no-helpers --set TOKENS=@…/tokens.json`. Check
+   `created`/`orphans` in the result.
+6. **Icons:** `node $SKILL_DIR/scripts/extract-icons.mjs --jsx src/components/icons.tsx --out /tmp/icons.json`
+   (or `--dir` for one-file-per-icon libraries), then `figma/create-icons.js --set ICONS=@/tmp/icons.json --set BASE=16 --set SOURCE='"…"'`.
+   Save the returned ids in the ledger. Split big sets.
+7. **Components**, in dependency order, one page each: copy the nearest example
+   (`figma/examples/button.js` = variant matrix + icon swap + gradient; `modal-shell.js` = slot +
+   exposed nested instance), adapt it to the real code (sizes, tokens, props, states), build, run,
+   screenshot, fix. Write a code-signature description on every set. Record node ids in the ledger.
+8. **Docs pages:** `figma/doc-foundations.js` for each of `Colors`, `Typography`,
+   `Spacing & Radius` and `Effects` (`--set PAGE='"Colors"' --set INTRO='"…"'`), then
+   `figma/doc-overview.js` for `Cover`, `Getting started` and `Changelog`
+   (`--set CONTENT=@design-system/figma/overview.json`, see `templates/overview.example.json`;
+   put the findings into the changelog entry). All of them rebuild only their own
+   `Doc / <Page>` frame.
+9. **Repo side:** `docs/design-system.md` from `templates/design-system.md` (token table,
+   component map with node ids, findings), the CLAUDE.md section from
+   `templates/claude-md-section.md`, and the `design-system/figma/*.json` inputs. If this repo
+   holds the Code Connect slot: `figma.config.json` + templates (`references/code-connect.md`;
+   icons via `scripts/gen-icon-templates.mjs`). Syntax-check them with
+   `node --experimental-strip-types --check`.
+10. **Hand-off:** the user publishes the library (Assets → Publish). Then publish Code Connect
+    (CLI or `send_code_connect_mappings`) and verify with `get_code_connect_map`. Report what was
+    built, the findings, and what's deferred.
 
-## Phase 3 — Components (dependency order)
+## Workflow: keep in sync
 
-Icons → atoms (Kbd, Tag, Button, IconButton) → molecules (Favicon, SearchBox, menu items) →
-containers (Menu, Modal) → domain composites (Row, Card, Sidebar item).
+- **Token change in code:** update `tokens.json` (re-run the extractor, keep names), re-run
+  `create-foundations.js`. It updates by name and lists orphans; ask before deleting any.
+  Then re-run `doc-foundations.js` for affected pages.
+- **Component added or changed:** edit the Figma set in place (targeted script using the
+  helpers: add the variant/property, keep node ids), update its description and template,
+  append a Changelog entry (`doc-overview.js`, `PAGE = Changelog`), and update the ledger and
+  `docs/design-system.md`.
+- **New icons:** re-run `extract-icons` + `create-icons.js` (existing icons are skipped) +
+  `gen-icon-templates.mjs` for the new ids.
 
-- **Icons:** parse the icon source file into SVG, `createNodeFromSvg`, wrap in a component
-  `Icon/<Name>` at the most common size, and bind strokes/fills to `text/primary`. Other
-  components use them via `INSTANCE_SWAP` (`Icon` property), never one variant per icon.
-- Variant matrices ≤ 30; split into separate sets otherwise.
-- Expose content as TEXT/BOOLEAN/INSTANCE_SWAP properties. Use **SLOT** properties
-  (`component.createSlot()`) for free content regions (modal body, menu items).
-- Set `description` on every component set: what it is, when to use it, sizes, states, and
-  the code signature + file path (`<ModalShell title onClose> in src/components/ModalShell.tsx`).
-- Prefer showing data-driven variants as an enum named after the code ids (e.g. `Shortcut`
-  variants = keys of the shortcuts map), so Code Connect can map them exactly.
-- Build one call per page, return all IDs, keep a state ledger file (IDs of collections,
-  variables, pages, component sets) in the session scratchpad. Screenshot each finished set
-  once and fix before moving on.
+## Workflow: design-first feature
 
-### Plugin API traps hit in practice
+1. Create `<App> — <Feature>` in the product folder (`create_new_file` with `projectId`).
+   Compose screens from library instances only (`figma:figma-generate-design`). Missing pieces
+   go on the library's `_Scratch` page under the future code name.
+2. The user reviews; approved frames move to `Ready for dev`, and the frame URL goes in the
+   issue.
+3. Implement with `figma:figma-design-to-code`: `get_design_context` on the frame. Instances
+   resolve to repo components via Code Connect, or via the component map in
+   `docs/design-system.md` when this repo has no Code Connect.
+4. New components introduced by the feature get added to the library in the same PR.
 
-- `resize()` sets sizing to FIXED. On auto-layout frames, set `primaryAxisSizingMode =
-  'AUTO'` (or `layoutSizingVertical = 'HUG'`) **after** resizing, or pills/columns won't hug.
-- A component with a slot doesn't grow with the slot until both the slot and the component
-  get `layoutSizingVertical = 'HUG'` after filling it.
-- `componentPropertyReferences` can't be set on a sublayer inside a nested instance. Expose
-  the nested instance instead (`instance.isExposedInstance = true`).
-- Text that should wrap: `layoutSizingHorizontal = 'FILL'` + `textAutoResize = 'HEIGHT'`.
-  For a clamp, set `textTruncation = 'ENDING'` **then** `maxLines`.
-- Gradient stops can bind color variables via `boundVariables.color` on each stop.
-- `figma.setFileThumbnailNodeAsync` and `figma.notify` aren't supported.
-- Downscaled screenshots can misrender thin glyphs or colors. Zoom in (`screenshot({scale:4})`)
-  on a single node before "fixing" something that's actually correct.
-- After a failed write, read the page before retrying (scripts usually roll back, but verify).
+## Files
 
-## Phase 4 — Documentation pages
-
-Colors (Dark and Light columns via `setExplicitVariableModeForCollection`, showing swatch,
-name, code syntax, description), Typography (specimen + spec per style), Spacing & Radius
-(bars/squares bound to the variables), Effects, Cover, Getting started (workflow, rules,
-where things live, component ↔ code table), Changelog (versions + code findings).
-
-## Phase 5 — Repo side
-
-- `docs/design-system.md`: library link, workflow, token mapping, component map with node
-  IDs and template files, publishing steps, sync rules, known gaps.
-- A short CLAUDE.md section: library link + "implement from the frame, reuse mapped
-  components; component/token changes update Figma + templates in the same PR".
-- Code Connect (only for the repo that holds the plan's single slot): parserless `.figma.ts`
-  templates in a folder outside the compiled source (e.g. `design-system/code-connect/`) so
-  `tsc` and tests ignore them; `figma.config.json` at the root with that include glob,
-  `label` and `language`. One template per component set; icons generated by a script. Map
-  only to props that exist; data-driven content (title, tags…) comes from the domain object,
-  not props. Syntax-check locally (`node --experimental-strip-types --check`), validate with
-  `npx @figma/code-connect connect parse`.
-- Publishing order: the user publishes the library in Figma (manual), then templates are
-  pushed via `npx @figma/code-connect connect publish` (token) or MCP
-  `send_code_connect_mappings`. Mappings fail with `CODE_CONNECT_COMPONENT_NOT_PUBLISHED`
-  before that. Don't retry them unchanged.
-
-## Ongoing: reconcile and design-first
-
-- **Code changed** (component/prop/token): update the affected Figma asset in place (keep its
-  node so instances and mappings survive), then its template, then a Changelog entry.
-  Use `figma-generate-library` in reconciliation scope; don't rebuild valid assets.
-- **New feature:** create `<App> — <Feature>` in the product folder, compose from library
-  instances, propose missing components on `_Scratch`, link the frame in the issue. When
-  implementing, load `figma-design-to-code`, read the frame with `get_design_context`, and map
-  instances back to the repo components via Code Connect or the repo's component map.
-
-## Per-stack notes
-
-| Stack | Token source → code syntax | Code Connect |
-|---|---|---|
-| React + CSS vars / Tailwind | `index.css` vars → `WEB: var(--x)` | first-class (`label: React`, `language: tsx`) |
-| Svelte | CSS vars or Style Dictionary output → `WEB: var(--x)` | parserless templates only; use `label: Svelte` |
-| Compose Multiplatform | `Color.kt` / `Theme.kt` → `ANDROID: MaterialTheme.colorScheme.x` or the object path | first-class (`Compose`) |
-| Astro / static site | CSS vars in global stylesheet → `WEB` | usually unnecessary |
-| W3C tokens (Style Dictionary) | token JSON maps ~1:1 to collections/modes; aliases → `VARIABLE_ALIAS` | — |
+| Path | Purpose |
+|---|---|
+| `scripts/extract-css-tokens.mjs` | CSS custom properties (per theme selector) → draft `tokens.json` |
+| `scripts/extract-icons.mjs` | JSX icon module or icon folder → `icons.json` (normalized SVG) |
+| `scripts/build-figma-script.mjs` | assembles a `use_figma` script (helpers + placeholders) |
+| `scripts/gen-icon-templates.mjs` | icon Code Connect templates (React/Svelte/Compose) |
+| `scripts/figma/helpers.js` | by-name helpers: `P`, `gradient`, `R`, `GAP`, `PAD`, `STROKE`, `text`, `recolor`, `setProps`, `findComponent`, `variantOf`, `variantSet`, `addProp`, `docHeader`, `gridLabels` |
+| `scripts/figma/create-pages.js` · `create-foundations.js` · `create-icons.js` | skeleton, tokens → variables/styles (create or update), icon components |
+| `scripts/figma/doc-foundations.js` · `doc-overview.js` | Colors / Typography / Spacing & Radius / Effects; Cover / Getting started / Changelog |
+| `scripts/figma/examples/*.js` | worked component recipes to copy |
+| `templates/` | `tokens`, `roles`, `overview`, `ledger` examples; `design-system.md`; CLAUDE.md section; `figma.config.json` |
+| `references/` | `figma-structure.md`, `foundations.md`, `components.md` (inventory, property mapping, API traps), `code-connect.md` |

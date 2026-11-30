@@ -1,0 +1,14 @@
+{
+  "app": "Ferrico",
+  "repo": "viberfasend/ferrico_dot_app",
+  "fileKey": "<fileKey>",
+  "fileUrl": "https://www.figma.com/design/<fileKey>/Ferrico-Design-System",
+  "sessionId": "<create_session result>",
+  "codeConnect": true,
+  "inputs": { "tokens": "tokens.json", "roles": "roles.json", "icons": "icons.json", "overview": "overview.json" },
+  "inventory": ["Icons", "Kbd", "Button", "Icon Button", "Modal Shell", "Bookmark Row"],
+  "components": { "Kbd": "6:26", "Button": "7:98" },
+  "icons": { "Icon/Close": "5:5" },
+  "completed": ["discovery", "pages", "foundations", "icons", "component:Kbd", "component:Button"],
+  "findings": ["--border-soft equals --bg-elev-strong in dark: separators invisible"]
+}

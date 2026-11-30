@@ -1,0 +1,399 @@
+{
+  "modes": [
+    "Dark",
+    "Light"
+  ],
+  "color": [
+    {
+      "name": "surface/bg",
+      "code": "var(--bg)",
+      "values": {
+        "Dark": "#1c1a18",
+        "Light": "#faf8f4"
+      },
+      "scopes": "surface",
+      "description": "Main background"
+    },
+    {
+      "name": "surface/bg-elev",
+      "code": "var(--bg-elev)",
+      "values": {
+        "Dark": "#232120",
+        "Light": "#f3f1ec"
+      },
+      "scopes": "surface",
+      "description": "Elevated surface, modal panel"
+    },
+    {
+      "name": "surface/bg-elev-strong",
+      "code": "var(--bg-elev-strong)",
+      "values": {
+        "Dark": "#312f2c",
+        "Light": "#e6e3dc"
+      },
+      "scopes": "surface",
+      "description": "Dropdowns, popovers, tooltips, context menu"
+    },
+    {
+      "name": "surface/card-bg",
+      "code": "var(--card-bg)",
+      "values": {
+        "Dark": "#25231f",
+        "Light": "#ffffff"
+      },
+      "scopes": "surface",
+      "description": "Cards"
+    },
+    {
+      "name": "surface/input-bg",
+      "code": "var(--input-bg)",
+      "values": {
+        "Dark": "#28251f",
+        "Light": "#f4f2ed"
+      },
+      "scopes": "surface",
+      "description": "Inputs and default buttons at rest"
+    },
+    {
+      "name": "border/soft",
+      "code": "var(--border-soft)",
+      "values": {
+        "Dark": "#312f2c",
+        "Light": "#e6e3dc"
+      },
+      "scopes": "border",
+      "description": "Subtle border: buttons, inputs, separators"
+    },
+    {
+      "name": "border/default",
+      "code": "var(--border)",
+      "values": {
+        "Dark": "#3f3c38",
+        "Light": "#d6d2c8"
+      },
+      "scopes": "border",
+      "description": "Default border: modals, menus"
+    },
+    {
+      "name": "text/primary",
+      "code": "var(--text-1)",
+      "values": {
+        "Dark": "#f0ece2",
+        "Light": "#2a2622"
+      },
+      "scopes": "text",
+      "description": "Primary text and active icons"
+    },
+    {
+      "name": "text/secondary",
+      "code": "var(--text-2)",
+      "values": {
+        "Dark": "#aea69a",
+        "Light": "#6a655d"
+      },
+      "scopes": "text",
+      "description": "Descriptions, labels, idle icons"
+    },
+    {
+      "name": "text/tertiary",
+      "code": "var(--text-3)",
+      "values": {
+        "Dark": "#6f6a62",
+        "Light": "#989289"
+      },
+      "scopes": "text",
+      "description": "Placeholders, meta, section labels"
+    },
+    {
+      "name": "state/btn-hover",
+      "code": "var(--btn-hover-bg)",
+      "values": {
+        "Dark": "rgba(255,255,255,0.055)",
+        "Light": "rgba(0,0,0,0.06)"
+      },
+      "scopes": "surface",
+      "description": "Button hover"
+    },
+    {
+      "name": "accent/default",
+      "code": "var(--accent)",
+      "values": {
+        "Dark": "#cc9268",
+        "Light": "#b8743d"
+      },
+      "scopes": "any",
+      "description": "Brand accent"
+    },
+    {
+      "name": "accent/deep",
+      "code": "var(--accent-deep)",
+      "values": {
+        "Dark": "#a4633b",
+        "Light": "#8c5326"
+      },
+      "scopes": "any",
+      "description": "Bottom stop of the accent gradient"
+    },
+    {
+      "name": "accent/dim",
+      "code": "var(--accent-dim)",
+      "values": {
+        "Dark": "rgba(204,146,104,0.14)",
+        "Light": "rgba(184,116,61,0.16)"
+      },
+      "scopes": "surface",
+      "description": "Accent tint"
+    },
+    {
+      "name": "accent/glow",
+      "code": "var(--accent-glow)",
+      "values": {
+        "Dark": "rgba(204,146,104,0.10)",
+        "Light": "rgba(184,116,61,0.10)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "EFFECT_COLOR"
+      ],
+      "description": "Focus glow"
+    },
+    {
+      "name": "accent/on-accent",
+      "code": "#1a1410",
+      "values": {
+        "Dark": "#1a1410",
+        "Light": "#1a1410"
+      },
+      "scopes": "text",
+      "description": "Ink on filled accent. No CSS var yet (hardcoded)."
+    },
+    {
+      "name": "status/danger",
+      "code": "var(--red)",
+      "values": {
+        "Dark": "#d85850",
+        "Light": "#c64338"
+      },
+      "scopes": "any",
+      "description": "Destructive actions"
+    }
+  ],
+  "radius": [
+    {
+      "name": "radius/sm",
+      "value": 4,
+      "code": "var(--radius-sm)",
+      "description": "Tags, kbd"
+    },
+    {
+      "name": "radius/md",
+      "value": 6,
+      "code": "var(--radius-md)",
+      "description": "Icon buttons, menu items"
+    },
+    {
+      "name": "radius/lg",
+      "value": 8,
+      "code": "var(--radius-lg)",
+      "description": "Buttons, inputs"
+    },
+    {
+      "name": "radius/xl",
+      "value": 12,
+      "code": "var(--radius-xl)",
+      "description": "Cards, modals"
+    },
+    {
+      "name": "radius/full",
+      "value": 9999,
+      "code": "9999px",
+      "description": "Pills"
+    }
+  ],
+  "spacing": [
+    {
+      "name": "space/0",
+      "value": 0,
+      "code": "0",
+      "description": "Tailwind step 0 = 0px"
+    },
+    {
+      "name": "space/0_5",
+      "value": 2.0,
+      "code": "calc(var(--spacing) * 0.5)",
+      "description": "Tailwind step 0.5 = 2.0px"
+    },
+    {
+      "name": "space/1",
+      "value": 4,
+      "code": "calc(var(--spacing) * 1)",
+      "description": "Tailwind step 1 = 4px"
+    },
+    {
+      "name": "space/1_5",
+      "value": 6.0,
+      "code": "calc(var(--spacing) * 1.5)",
+      "description": "Tailwind step 1.5 = 6.0px"
+    },
+    {
+      "name": "space/2",
+      "value": 8,
+      "code": "calc(var(--spacing) * 2)",
+      "description": "Tailwind step 2 = 8px"
+    },
+    {
+      "name": "space/2_5",
+      "value": 10.0,
+      "code": "calc(var(--spacing) * 2.5)",
+      "description": "Tailwind step 2.5 = 10.0px"
+    },
+    {
+      "name": "space/3",
+      "value": 12,
+      "code": "calc(var(--spacing) * 3)",
+      "description": "Tailwind step 3 = 12px"
+    },
+    {
+      "name": "space/4",
+      "value": 16,
+      "code": "calc(var(--spacing) * 4)",
+      "description": "Tailwind step 4 = 16px"
+    },
+    {
+      "name": "space/5",
+      "value": 20,
+      "code": "calc(var(--spacing) * 5)",
+      "description": "Tailwind step 5 = 20px"
+    },
+    {
+      "name": "space/6",
+      "value": 24,
+      "code": "calc(var(--spacing) * 6)",
+      "description": "Tailwind step 6 = 24px"
+    },
+    {
+      "name": "space/8",
+      "value": 32,
+      "code": "calc(var(--spacing) * 8)",
+      "description": "Tailwind step 8 = 32px"
+    }
+  ],
+  "text": [
+    {
+      "name": "Title/Row",
+      "family": "Geist",
+      "style": "SemiBold",
+      "size": 14.5,
+      "lineHeight": 1.4,
+      "letterSpacing": -0.5,
+      "description": "List row title"
+    },
+    {
+      "name": "Body/Base",
+      "family": "Geist",
+      "style": "Regular",
+      "size": 14,
+      "lineHeight": 1.43,
+      "description": "Body copy, form fields"
+    },
+    {
+      "name": "Body/Small",
+      "family": "Geist",
+      "style": "Regular",
+      "size": 13,
+      "lineHeight": 1.45,
+      "description": "Descriptions, menu items"
+    },
+    {
+      "name": "Control/Base",
+      "family": "Geist",
+      "style": "Medium",
+      "size": 12.5,
+      "lineHeight": 1.4,
+      "description": "Dialog buttons"
+    },
+    {
+      "name": "Control/Small",
+      "family": "Geist",
+      "style": "Medium",
+      "size": 12,
+      "lineHeight": 1.4,
+      "description": "Toolbar buttons"
+    },
+    {
+      "name": "Label/Section",
+      "family": "Geist",
+      "style": "SemiBold",
+      "size": 10.5,
+      "lineHeight": 1.4,
+      "letterSpacing": 8,
+      "textCase": "UPPER",
+      "description": "Section labels, modal titles"
+    },
+    {
+      "name": "Mono/Meta",
+      "family": "Geist Mono",
+      "style": "Regular",
+      "size": 11,
+      "lineHeight": 1.4,
+      "description": "Domain, date, counts"
+    }
+  ],
+  "effects": [
+    {
+      "name": "Shadow/Card",
+      "effects": [
+        {
+          "type": "drop",
+          "y": 1,
+          "blur": 3,
+          "color": "rgba(0,0,0,0.12)"
+        }
+      ],
+      "description": "Card resting"
+    },
+    {
+      "name": "Shadow/Modal",
+      "effects": [
+        {
+          "type": "drop",
+          "y": 25,
+          "blur": 50,
+          "spread": -12,
+          "color": "rgba(0,0,0,0.25)"
+        }
+      ],
+      "description": "Modal panel"
+    },
+    {
+      "name": "Shadow/Accent Button",
+      "effects": [
+        {
+          "type": "inner",
+          "y": 1,
+          "color": "rgba(255,255,255,0.18)"
+        },
+        {
+          "type": "drop",
+          "y": 1,
+          "blur": 3,
+          "color": "rgba(0,0,0,0.25)"
+        }
+      ],
+      "description": ".btn-accent highlight + drop"
+    },
+    {
+      "name": "Focus/Input Glow",
+      "effects": [
+        {
+          "type": "drop",
+          "spread": 2,
+          "color": "rgba(204,146,104,0.10)",
+          "colorVar": "accent/glow"
+        }
+      ],
+      "description": "Focused input ring"
+    }
+  ]
+}
