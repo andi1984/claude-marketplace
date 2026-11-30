@@ -1,0 +1,58 @@
+{
+  "app": "Ferrico",
+  "headline": "Design System",
+  "tagline": "Tokens, components and patterns for the Ferrico desktop + Android app.\nBuilt from the React code in src/. Design new features here first.",
+  "meta": [
+    [
+      "Version",
+      "0.1 · app v0.18.2"
+    ],
+    [
+      "Source",
+      "viberfasend/ferrico_dot_app · src/"
+    ],
+    [
+      "Updated",
+      "2026-11-30"
+    ]
+  ],
+  "intro": "This file is the Ferrico component library. It mirrors the code in src/ and is the starting point for every new feature: design it here with library instances first, then implement.",
+  "cards": [
+    [
+      "Design-first workflow",
+      "1. Open a feature file \"Ferrico — <Feature>\" in the product folder.\n2. Enable this library; build only from its instances, variables and styles.\n3. Missing a piece? Sketch it on _Scratch with the future code name.\n4. Link the frame in the issue; implement via the Figma MCP.\n5. Component changes update this library in the same PR."
+    ],
+    [
+      "Rules",
+      "• Variables, never raw hex/px.\n• Names match code.\n• Don't detach instances.\n• Icons via the Icon property.\n• Text uses text styles."
+    ],
+    [
+      "Where things live",
+      "Team → Ferrico/\n  Ferrico — Design System (this)\n  Ferrico — <Feature>\nRepo: docs/design-system.md, figma.config.json, design-system/code-connect/"
+    ]
+  ],
+  "map": [
+    [
+      "Figma component",
+      "Code",
+      "File"
+    ],
+    [
+      "Button",
+      "inline pattern",
+      "src/App.tsx"
+    ],
+    [
+      "Modal Shell",
+      "<ModalShell title onClose>",
+      "src/components/ModalShell.tsx"
+    ]
+  ],
+  "changelog": [
+    [
+      "0.1",
+      "2026-11-30",
+      "Initial library generated from the repo."
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "text": "text/primary",
+  "textMuted": "text/secondary",
+  "textSubtle": "text/tertiary",
+  "bg": "surface/bg",
+  "surface": "surface/bg-elev",
+  "card": "surface/card-bg",
+  "border": "border/soft",
+  "accent": "accent/default",
+  "accentTint": "accent/dim",
+  "font": "Geist",
+  "monoFont": "Geist Mono",
+  "colorCollection": "Color",
+  "spacingCollection": "Spacing",
+  "radiusCollection": "Radius"
+}
