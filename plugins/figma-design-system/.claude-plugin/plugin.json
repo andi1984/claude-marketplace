@@ -1,0 +1,12 @@
+{
+  "name": "figma-design-system",
+  "displayName": "Figma Design System per Repo",
+  "version": "1.0.0",
+  "description": "Playbook for mirroring a repo's tokens and components into a Figma library (variables with code syntax, components, docs, Code Connect) and running a design-first workflow across several products on the Figma Professional plan.",
+  "author": {
+    "name": "Andreas Sander",
+    "email": "mail@andi1984.de"
+  },
+  "license": "MIT",
+  "keywords": ["figma", "design-system", "code-connect", "design-tokens", "variables", "design-first", "mcp"]
+}

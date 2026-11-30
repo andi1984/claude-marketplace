@@ -18,6 +18,7 @@ claude marketplace add https://github.com/andi1984/claude-marketplace
 | **make-automation** | `make`, `make.com`, `scenario`, `blueprint`, `webhook` | Make.com scenarios with MCP tools, blueprint JSON, cost optimization |
 | **supabase-dev** | `supabase`, `rls`, `edge function` | RLS policies, migrations, edge functions, auth, TypeScript types |
 | **rust-desktop** | `rust`, `tauri`, `egui`, `iced`, `cargo` | Tauri, egui, iced, slint — architecture, IPC, state, platform integration |
+| **figma-design-system** | `figma`, `design system`, `code connect`, `design tokens` | Mirror a repo's tokens + components into a Figma library; design-first workflow, Code Connect on the Pro plan |
 
 ### Commands (slash commands)
 
@@ -49,7 +50,8 @@ claude marketplace add https://github.com/andi1984/claude-marketplace
 │   ├── make-automation/
 │   ├── supabase-dev/
 │   ├── parqet-portfolio/
-│   └── rust-desktop/
+│   ├── rust-desktop/
+│   └── figma-design-system/
 └── README.md
 ```
 

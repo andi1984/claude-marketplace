@@ -3,7 +3,7 @@
   "name": "andi1984-marketplace",
   "displayName": "andi1984's Claude Marketplace",
   "description": "Personal collection of Claude Code plugins, skills, and commands",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "owner": {
     "name": "Andreas Sander",
     "email": "mail@andi1984.de"
@@ -98,6 +98,19 @@
         "source": "git-subdir",
         "url": "https://github.com/andi1984/claude-marketplace.git",
         "path": "plugins/testing-principles",
+        "ref": "main"
+      }
+    },
+    {
+      "name": "figma-design-system",
+      "displayName": "Figma Design System per Repo",
+      "description": "Mirror a repo's tokens and components into a Figma library (variables with code syntax, components, docs, Code Connect) for a design-first workflow across several products on the Figma Professional plan.",
+      "author": { "name": "Andreas Sander" },
+      "category": "skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/andi1984/claude-marketplace.git",
+        "path": "plugins/figma-design-system",
         "ref": "main"
       }
     },
